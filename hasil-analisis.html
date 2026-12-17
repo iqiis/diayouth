@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIA-YOUTH — Hasil Analisis Risiko</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between px-3 py-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon brand-icon-sm">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">vital_signs</span>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="font-headline fw-bold lh-sm">DIA-YOUTH</span>
+          <span class="text-dy-muted" style="font-size: 0.72rem;">Diabetes Early Warning</span>
+        </div>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="btn btn-sm btn-dy-secondary px-2 py-1" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Persistent Sidebar -->
+    <aside id="sidebar-nav" class="app-sidebar d-none d-lg-flex">
+      <div class="d-flex flex-column gap-4">
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <div class="brand-icon">
+            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">vital_signs</span>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="font-headline fw-bold fs-5 lh-sm">DIA-YOUTH</span>
+            <span class="text-dy-muted" style="font-size: 0.75rem;">Early Warning for Youth</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav d-flex flex-column gap-1" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">stethoscope</span>
+            <span>Cek Risiko</span>
+          </a>
+          <a href="hasil-analisis.html" class="nav-link-dy active" aria-current="page">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">monitoring</span>
+            <span>Hasil Analisis Risiko</span>
+          </a>
+          <a href="dashboard-insight.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bar_chart</span>
+            <span>Dashboard Insight</span>
+          </a>
+          <a href="edukasi-tips.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">menu_book</span>
+            <span>Edukasi &amp; Tips Pencegahan</span>
+          </a>
+          <a href="profil-riwayat.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">history</span>
+            <span>Profil &amp; Riwayat Tes</span>
+          </a>
+          <a href="tentang-aplikasi.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">info</span>
+            <span>Tentang Aplikasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <div id="sidebar-auth-slot" class="mt-4 mt-lg-auto mb-2"></div>
+      <div class="medical-note-box">
+        <div class="d-flex align-items-center gap-1 text-dy-primary mb-1">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified_user</span>
+          <span class="fw-semibold" style="font-size: 0.75rem;">Catatan Medis</span>
+        </div>
+        <p class="mb-0 text-dy-muted" style="font-size: 0.75rem; line-height: 1.45;">
+          Hasil skrining bersifat edukatif dan bukan diagnosis medis resmi.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <div class="workspace-container d-flex flex-column gap-4">
+        <section class="dy-card p-4">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+              <span id="res-date-badge" class="dy-badge-mint mb-2">Skrining Terakhir · 17 Des 2026</span>
+              <h1 class="h3 fw-bold mb-1">Hasil Analisis Risiko</h1>
+              <p id="res-subtitle" class="text-dy-muted small mb-0">
+                Rincian probabilitas diabetes berdasarkan profil klinis dan gaya hidup Nadia Putri (22 tahun).
+              </p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 no-print">
+              <a href="index.html" class="btn-dy-secondary text-decoration-none">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">refresh</span>
+                <span>Ulangi Skrining</span>
+              </a>
+              <button id="btn-print-result" type="button" class="btn-dy-primary">
+                <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">download</span>
+                <span>Unduh Ringkasan (.pdf)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5">
+            <article class="dy-card h-100 d-flex flex-column justify-content-between gap-4">
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <h2 class="h5 fw-semibold mb-0">Skor Probabilitas</h2>
+                <span id="res-badge" class="dy-badge-low">
+                  <span id="res-badge-icon" class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">check_circle</span>
+                  <span id="res-badge-text">Risiko Rendah</span>
+                </span>
+              </div>
+
+              <div class="py-2">
+                <div class="gauge-wrap">
+                  <svg viewBox="0 0 220 120" class="w-100 h-100 overflow-visible" aria-hidden="true">
+                    <path d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"></path>
+                    <path id="res-gauge-arc" d="M 20 105 A 90 90 0 0 1 200 105" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="202.44"></path>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <div id="res-percent" class="gauge-percent tabular-nums">28.4%</div>
+                    <div class="text-dy-muted" style="font-size: 0.72rem;">Batas Aman: &lt; 30.0%</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="res-summary-box" class="rounded-3 p-3 d-flex align-items-start gap-2 bg-risk-low-soft">
+                <span class="material-symbols-outlined flex-shrink-0 mt-1" style="font-size: 18px;" aria-hidden="true">health_and_safety</span>
+                <p id="res-summary-text" class="small mb-0">
+                  Profil metabolik Anda saat ini berada pada zona aman. Pertahankan pola hidup aktif untuk menjaga sensitivitas insulin.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-7">
+            <article class="dy-card h-100 d-flex flex-column gap-3">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  <h2 class="h5 fw-semibold mb-1">Kontribusi Faktor Risiko</h2>
+                  <p class="text-dy-muted small mb-0">Pengaruh relatif setiap parameter terhadap skor prediksi model</p>
+                </div>
+                <span class="font-mono-num small text-dy-primary fw-semibold">SHAP Impact</span>
+              </div>
+
+              <div id="res-factors-container" class="d-flex flex-column gap-3 mt-1"></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Kadar HbA1c Anda</span>
+              <div class="d-flex align-items-baseline justify-content-between my-1">
+                <span id="metric-hba1c" class="h3 fw-bold tabular-nums mb-0">5.3%</span>
+                <span id="metric-hba1c-badge" class="dy-badge-low">Normal (&lt;5.7%)</span>
+              </div>
+              <p class="text-dy-muted mb-0" style="font-size: 0.78rem;">Rata-rata glukosa 3 bulan terakhir terkendali baik.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Gula Darah Sewaktu</span>
+              <div class="d-flex align-items-baseline justify-content-between my-1">
+                <span id="metric-glucose" class="h3 fw-bold tabular-nums mb-0">108 mg/dL</span>
+                <span id="metric-glucose-badge" class="dy-badge-low">Aman (&lt;140)</span>
+              </div>
+              <p class="text-dy-muted mb-0" style="font-size: 0.78rem;">Tidak ditemukan lonjakan glukosa signifikan.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Indeks Massa Tubuh</span>
+              <div class="d-flex align-items-baseline justify-content-between my-1">
+                <span id="metric-bmi" class="h3 fw-bold tabular-nums mb-0">22.1 kg/m²</span>
+                <span id="metric-bmi-badge" class="dy-badge-mint">Ideal</span>
+              </div>
+              <p class="text-dy-muted mb-0" style="font-size: 0.78rem;">Rentang ideal Asia-Pasifik: 18.5 – 22.9 kg/m².</p>
+            </article>
+          </div>
+        </div>
+
+        <article class="dy-card d-flex flex-column gap-3">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <h2 class="h5 fw-semibold mb-0">Rencana Aksi Personal</h2>
+            <a href="edukasi-tips.html" class="text-dy-primary fw-semibold small text-decoration-none">Lihat Panduan Lengkap →</a>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="dy-card-flat h-100">
+                <span class="material-symbols-outlined text-dy-primary mb-2" style="font-size: 22px;" aria-hidden="true">local_drink</span>
+                <h3 class="h6 fw-semibold">Batasi Minuman Manis</h3>
+                <p class="text-dy-muted small mb-0">Ganti minuman boba atau kopi manis dengan air mineral atau teh tawar minimal 5 hari seminggu.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="dy-card-flat h-100">
+                <span class="material-symbols-outlined text-dy-primary mb-2" style="font-size: 22px;" aria-hidden="true">directions_run</span>
+                <h3 class="h6 fw-semibold">Aktif 30 Menit/Hari</h3>
+                <p class="text-dy-muted small mb-0">Jalan cepat atau bersepeda ringan setelah makan membantu otot menyerap glukosa lebih efektif.</p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="dy-card-flat h-100">
+                <span class="material-symbols-outlined text-dy-primary mb-2" style="font-size: 22px;" aria-hidden="true">event_repeat</span>
+                <h3 class="h6 fw-semibold">Pantau Berkala</h3>
+                <p class="text-dy-muted small mb-0">Lakukan skrining ulang setiap 6 bulan untuk memantau tren BMI dan kadar gula darah Anda.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/risk-engine.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/hasil-analisis.js"></script>
+</body>
+</html>

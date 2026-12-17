@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DIA-YOUTH — Dashboard Insight</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Bar -->
+    <header class="mobile-topbar d-flex d-lg-none align-items-center justify-content-between px-3 py-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon brand-icon-sm">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">vital_signs</span>
+        </div>
+        <div class="d-flex flex-column">
+          <span class="font-headline fw-bold lh-sm">DIA-YOUTH</span>
+          <span class="text-dy-muted" style="font-size: 0.72rem;">Diabetes Early Warning</span>
+        </div>
+      </div>
+      <button id="mobile-menu-btn" type="button" class="btn btn-sm btn-dy-secondary px-2 py-1" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Persistent Sidebar -->
+    <aside id="sidebar-nav" class="app-sidebar d-none d-lg-flex">
+      <div class="d-flex flex-column gap-4">
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <div class="brand-icon">
+            <span class="material-symbols-outlined" style="font-size: 22px;" aria-hidden="true">vital_signs</span>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="font-headline fw-bold fs-5 lh-sm">DIA-YOUTH</span>
+            <span class="text-dy-muted" style="font-size: 0.75rem;">Early Warning for Youth</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav d-flex flex-column gap-1" aria-label="Navigasi Utama">
+          <a href="index.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">stethoscope</span>
+            <span>Cek Risiko</span>
+          </a>
+          <a href="hasil-analisis.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">monitoring</span>
+            <span>Hasil Analisis Risiko</span>
+          </a>
+          <a href="dashboard-insight.html" class="nav-link-dy active" aria-current="page">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bar_chart</span>
+            <span>Dashboard Insight</span>
+          </a>
+          <a href="edukasi-tips.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">menu_book</span>
+            <span>Edukasi &amp; Tips Pencegahan</span>
+          </a>
+          <a href="profil-riwayat.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">history</span>
+            <span>Profil &amp; Riwayat Tes</span>
+          </a>
+          <a href="tentang-aplikasi.html" class="nav-link-dy " >
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">info</span>
+            <span>Tentang Aplikasi</span>
+          </a>
+        </nav>
+      </div>
+
+      <div id="sidebar-auth-slot" class="mt-4 mt-lg-auto mb-2"></div>
+      <div class="medical-note-box">
+        <div class="d-flex align-items-center gap-1 text-dy-primary mb-1">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified_user</span>
+          <span class="fw-semibold" style="font-size: 0.75rem;">Catatan Medis</span>
+        </div>
+        <p class="mb-0 text-dy-muted" style="font-size: 0.75rem; line-height: 1.45;">
+          Hasil skrining bersifat edukatif dan bukan diagnosis medis resmi.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="app-main">
+      <div class="workspace-container d-flex flex-column gap-4">
+        <section class="dy-card p-4">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div>
+              <span class="dy-badge-mint mb-2">Tahap 2/5 TDSP · Eksplorasi Data (EDA)</span>
+              <h1 class="h3 fw-bold mb-1">Dashboard Insight</h1>
+              <p class="text-dy-muted small mb-0">
+                Visualisasi tren data usia muda (15–35 tahun) dan faktor paling berpengaruh menurut model <span class="font-mono-num">HistGradientBoostingClassifier</span>.
+              </p>
+            </div>
+            <div class="dy-card-sub d-flex align-items-center gap-2 flex-shrink-0">
+              <span class="material-symbols-outlined text-dy-primary" style="font-size: 20px;" aria-hidden="true">dataset</span>
+              <div class="d-flex flex-column">
+                <span class="font-mono-num small fw-semibold">Cohort: 15–35 Thn</span>
+                <span class="text-dy-muted" style="font-size: 0.72rem;">Dataset Tervalidasi</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Row -->
+        <div class="row g-3">
+          <div class="col-sm-6 col-xl-3">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Total Data Usia Muda</span>
+              <div class="h3 fw-bold tabular-nums my-1">24,649</div>
+              <span class="text-dy-primary" style="font-size: 0.75rem;">Clean cohort 15–35 thn (dari 96.146 total)</span>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Rata-rata BMI</span>
+              <div class="h3 fw-bold tabular-nums my-1">27.2 kg/m²</div>
+              <span class="text-dy-muted" style="font-size: 0.75rem;">Batas normal: 18.5–24.9 kg/m²</span>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Rata-rata HbA1c</span>
+              <div class="h3 fw-bold tabular-nums my-1">5.42%</div>
+              <span style="font-size: 0.75rem; color: #065F46;">Dalam batas aman (&lt; 5.7%)</span>
+            </article>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <article class="dy-card h-100">
+              <span class="text-dy-muted small">Akurasi / Recall Model</span>
+              <div class="h3 fw-bold text-dy-primary tabular-nums my-1">97.2% / 69.2%</div>
+              <span class="text-dy-muted" style="font-size: 0.75rem;">HistGradientBoosting (ROC-AUC 0.977)</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <article class="dy-card h-100 d-flex flex-column gap-3">
+              <div>
+                <h2 class="h5 fw-semibold mb-1">Distribusi Kadar Gula Darah vs Risiko</h2>
+                <p class="text-dy-muted small mb-0">Proporsi kasus risiko rendah vs risiko tinggi per rentang glukosa (mg/dL)</p>
+              </div>
+              <div class="table-responsive">
+                <svg viewBox="0 0 460 220" class="w-100" style="height: 220px;" role="img" aria-label="Grafik distribusi kadar gula darah">
+                  <line x1="45" y1="30" x2="440" y2="30" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                  <line x1="45" y1="80" x2="440" y2="80" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                  <line x1="45" y1="130" x2="440" y2="130" stroke="#E2E8F0" stroke-dasharray="4 4"></line>
+                  <line x1="45" y1="180" x2="440" y2="180" stroke="#CBD5E1"></line>
+                  <text x="38" y="34" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">100%</text>
+                  <text x="38" y="84" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">66%</text>
+                  <text x="38" y="134" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">33%</text>
+                  <text x="38" y="184" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">0%</text>
+                  <rect x="75" y="30" width="32" height="150" rx="6" fill="#10B981"></rect>
+                  <rect x="113" y="179" width="32" height="1" rx="1" fill="#EF4444"></rect>
+                  <text x="110" y="202" text-anchor="middle" fill="#475569" font-size="11">&lt;100 (0.0%)</text>
+                  <rect x="180" y="32" width="32" height="148" rx="6" fill="#10B981"></rect>
+                  <rect x="218" y="177" width="32" height="3" rx="2" fill="#EF4444"></rect>
+                  <text x="215" y="202" text-anchor="middle" fill="#475569" font-size="11">100–139 (1.5%)</text>
+                  <rect x="285" y="32" width="32" height="148" rx="6" fill="#10B981"></rect>
+                  <rect x="323" y="177" width="32" height="3" rx="2" fill="#EF4444"></rect>
+                  <text x="320" y="202" text-anchor="middle" fill="#475569" font-size="11">140–199 (1.5%)</text>
+                  <rect x="378" y="43" width="24" height="137" rx="6" fill="#10B981"></rect>
+                  <rect x="406" y="167" width="24" height="13" rx="3" fill="#EF4444"></rect>
+                  <text x="404" y="202" text-anchor="middle" fill="#475569" font-size="11">≥200 (8.5%)</text>
+                </svg>
+              </div>
+              <div class="d-flex flex-wrap gap-3 small text-dy-muted">
+                <span class="d-inline-flex align-items-center gap-1"><span style="width:12px;height:12px;border-radius:3px;background:#10B981;display:inline-block;"></span> Risiko Rendah</span>
+                <span class="d-inline-flex align-items-center gap-1"><span style="width:12px;height:12px;border-radius:3px;background:#EF4444;display:inline-block;"></span> Risiko Tinggi</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-lg-6">
+            <article class="dy-card h-100 d-flex flex-column gap-3">
+              <div>
+                <h2 class="h5 fw-semibold mb-1">Feature Importance (Permutation, ROC-AUC)</h2>
+                <p class="text-dy-muted small mb-0">Faktor paling berpengaruh dalam menentukan probabilitas risiko</p>
+              </div>
+              <div class="d-flex flex-column gap-3 mt-1">
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold">Kadar HbA1c (%)</span>
+                    <span class="font-mono-num text-dy-primary">65.9%</span>
+                  </div>
+                  <div class="dy-progress"><div class="dy-progress-bar" style="width: 96%; background: #00685F;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold">Gula Darah (mg/dL)</span>
+                    <span class="font-mono-num text-dy-primary">25.5%</span>
+                  </div>
+                  <div class="dy-progress"><div class="dy-progress-bar" style="width: 42%; background: #0D9488;"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold">Usia</span>
+                    <span class="font-mono-num text-dy-muted">5.5%</span>
+                  </div>
+                  <div class="dy-progress"><div class="dy-progress-bar" style="width: 12%; background: rgba(13,148,136,0.75);"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold">Indeks Massa Tubuh (BMI)</span>
+                    <span class="font-mono-num text-dy-muted">2.2%</span>
+                  </div>
+                  <div class="dy-progress"><div class="dy-progress-bar" style="width: 7%; background: rgba(13,148,136,0.55);"></div></div>
+                </div>
+                <div>
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-semibold">Merokok, Gender, Hipertensi &amp; Jantung</span>
+                    <span class="font-mono-num text-dy-muted">0.9%</span>
+                  </div>
+                  <div class="dy-progress"><div class="dy-progress-bar" style="width: 4%; background: rgba(13,148,136,0.4);"></div></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Scatter Chart -->
+        <article class="dy-card d-flex flex-column gap-3">
+          <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+            <div>
+              <h2 class="h5 fw-semibold mb-1">Hubungan BMI &amp; Usia terhadap Probabilitas Risiko</h2>
+              <p class="text-dy-muted small mb-0">Pemetaan klaster risiko usia 15–35 tahun berdasarkan kenaikan Indeks Massa Tubuh</p>
+            </div>
+            <div class="d-flex flex-wrap gap-3 small text-dy-muted">
+              <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:50%;background:#10B981;display:inline-block;"></span> &lt;30% Rendah</span>
+              <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:50%;background:#F59E0B;display:inline-block;"></span> 30–69% Sedang</span>
+              <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:50%;background:#EF4444;display:inline-block;"></span> ≥70% Tinggi</span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <svg viewBox="0 0 820 230" class="w-100" style="height: 230px;" role="img" aria-label="Grafik scatter BMI vs Usia">
+              <line x1="60" y1="20" x2="60" y2="185" stroke="#CBD5E1"></line>
+              <line x1="60" y1="185" x2="790" y2="185" stroke="#CBD5E1"></line>
+              <line x1="60" y1="60" x2="790" y2="60" stroke="#F1F5F9"></line>
+              <line x1="60" y1="102" x2="790" y2="102" stroke="#F1F5F9"></line>
+              <line x1="60" y1="144" x2="790" y2="144" stroke="#F1F5F9"></line>
+              <text x="50" y="28" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 35</text>
+              <text x="50" y="64" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 30</text>
+              <text x="50" y="106" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 25</text>
+              <text x="50" y="148" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 20</text>
+              <text x="110" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">16 thn</text>
+              <text x="270" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">20 thn</text>
+              <text x="430" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">25 thn</text>
+              <text x="590" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">30 thn</text>
+              <text x="740" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">35 thn</text>
+              <circle cx="120" cy="150" r="6" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="165" cy="142" r="7" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="220" cy="155" r="6" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="280" cy="134" r="8" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="340" cy="146" r="6" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="410" cy="128" r="7" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="470" cy="138" r="6" fill="#10B981" opacity="0.85"></circle>
+              <circle cx="310" cy="100" r="7" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="390" cy="95" r="8" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="460" cy="88" r="8" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="540" cy="104" r="7" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="620" cy="92" r="9" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="690" cy="110" r="7" fill="#F59E0B" opacity="0.9"></circle>
+              <circle cx="520" cy="54" r="9" fill="#EF4444" opacity="0.9"></circle>
+              <circle cx="590" cy="46" r="10" fill="#EF4444" opacity="0.9"></circle>
+              <circle cx="650" cy="58" r="8" fill="#EF4444" opacity="0.9"></circle>
+              <circle cx="715" cy="40" r="10" fill="#EF4444" opacity="0.9"></circle>
+              <circle cx="755" cy="52" r="9" fill="#EF4444" opacity="0.9"></circle>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/risk-engine.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  
+</body>
+</html>
