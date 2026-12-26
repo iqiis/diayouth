@@ -1,6 +1,6 @@
 # DIA-YOUTH — Web App (Guest & User + FastAPI + MySQL + ML)
 
-Aplikasi skrining dini risiko diabetes usia muda (15–35 tahun) dengan 2 peran:
+Aplikasi skrining dini risiko diabetes usia muda (15–30 tahun) dengan 2 peran:
 - **Tamu (Guest, tanpa login):** Langsung pakai `index.html`, `hasil-analisis.html`, `dashboard-insight.html`, `edukasi-tips.html`, `tentang-aplikasi.html`. Riwayat tersimpan sementara di `localStorage`.
 - **Pengguna (User, login):** Semua akses Tamu + auto-fill profil default + riwayat tes tersimpan permanen di **MySQL** (`profil-riwayat.html`). Riwayat dari Mode Tamu otomatis bermigrasi ke MySQL saat daftar/login.
 
