@@ -544,3 +544,31 @@ h1, h2, h3, h4, .font-headline {
   color: var(--dy-primary);
   border-radius: var(--dy-radius-md);
 }
+/* Tombol Unduh PDF Terkunci (Blur + Gembok di Tengah) */
+.btn-pdf-locked {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-pdf-locked .btn-pdf-text-blur {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  filter: blur(2.5px);
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+
+.btn-pdf-locked .btn-pdf-lock-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(1px);
+  color: var(--dy-text);
+  z-index: 2;
+}

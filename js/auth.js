@@ -63,21 +63,9 @@ window.DiaYouthAuth = (function () {
   }
 
   async function migrateGuestHistoryIfNeeded() {
-    if (!isLoggedIn() || !hasGuestCustomData()) return 0;
-    const history = window.DiaYouthStore.getGuestHistoryOnly();
-    if (!history.length) return 0;
-
+    // Dinonaktifkan agar akun baru/login tidak menarik riwayat dari Mode Tamu
     try {
-      const res = await fetch("/api/screenings/migrate", {
-        method: "POST",
-        headers: authHeaders(),
-        body: JSON.stringify(history),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        localStorage.removeItem(GUEST_MIGRATE_FLAG);
-        return data.migrated || 0;
-      }
+      localStorage.removeItem(GUEST_MIGRATE_FLAG);
     } catch (e) {}
     return 0;
   }
@@ -91,8 +79,10 @@ window.DiaYouthAuth = (function () {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Login gagal.");
     setSession(data.access_token, data.user);
-    const migrated = await migrateGuestHistoryIfNeeded();
-    return { user: data.user, migrated };
+    try {
+      localStorage.removeItem(GUEST_MIGRATE_FLAG);
+    } catch (e) {}
+    return { user: data.user, migrated: 0 };
   }
 
   async function register(payload) {
@@ -104,8 +94,10 @@ window.DiaYouthAuth = (function () {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Registrasi gagal.");
     setSession(data.access_token, data.user);
-    const migrated = await migrateGuestHistoryIfNeeded();
-    return { user: data.user, migrated };
+    try {
+      localStorage.removeItem(GUEST_MIGRATE_FLAG);
+    } catch (e) {}
+    return { user: data.user, migrated: 0 };
   }
 
   async function updateProfile(payload) {
@@ -163,7 +155,7 @@ window.DiaYouthAuth = (function () {
         <div class="dy-card-sub p-2 d-flex flex-column gap-2">
           <div class="d-flex align-items-center justify-content-between">
             <span class="dy-badge-mod" style="font-size: 0.68rem; padding: 0.2rem 0.55rem;">Mode Tamu</span>
-            <span class="text-dy-muted" style="font-size: 0.68rem;">Tanpa Login</span>
+            <span class="text-dy-muted" style="font-size: 0.68rem;"></span>
           </div>
           <a href="login.html" class="btn btn-sm btn-dy-primary w-100 py-1 text-decoration-none" style="font-size: 0.75rem;">
             <span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">login</span>

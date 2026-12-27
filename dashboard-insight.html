@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DIA-YOUTH — Dashboard Insight</title>
+  <title>DIA-YOUTH</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,16 +88,16 @@
         <section class="dy-card p-4">
           <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div>
-              <span class="dy-badge-mint mb-2">Tahap 2/5 TDSP · Eksplorasi Data (EDA)</span>
+              <span class="dy-badge-mint mb-2">EDA</span>
               <h1 class="h3 fw-bold mb-1">Dashboard Insight</h1>
               <p class="text-dy-muted small mb-0">
-                Visualisasi tren data usia muda (15–35 tahun) dan faktor paling berpengaruh menurut model <span class="font-mono-num">HistGradientBoostingClassifier</span>.
+                Visualisasi tren data usia muda (15–30 tahun) dan faktor paling berpengaruh menurut model <span class="font-mono-num">HistGradientBoostingClassifier</span>.
               </p>
             </div>
             <div class="dy-card-sub d-flex align-items-center gap-2 flex-shrink-0">
               <span class="material-symbols-outlined text-dy-primary" style="font-size: 20px;" aria-hidden="true">dataset</span>
               <div class="d-flex flex-column">
-                <span class="font-mono-num small fw-semibold">Cohort: 15–35 Thn</span>
+                <span class="font-mono-num small fw-semibold">Cohort: 15–30 Thn</span>
                 <span class="text-dy-muted" style="font-size: 0.72rem;">Dataset Tervalidasi</span>
               </div>
             </div>
@@ -110,7 +110,7 @@
             <article class="dy-card h-100">
               <span class="text-dy-muted small">Total Data Usia Muda</span>
               <div class="h3 fw-bold tabular-nums my-1">24,649</div>
-              <span class="text-dy-primary" style="font-size: 0.75rem;">Clean cohort 15–35 thn (dari 96.146 total)</span>
+              <span class="text-dy-primary" style="font-size: 0.75rem;">Clean cohort 15–30 thn (dari 96.146 total)</span>
             </article>
           </div>
           <div class="col-sm-6 col-xl-3">
@@ -227,7 +227,7 @@
           <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
             <div>
               <h2 class="h5 fw-semibold mb-1">Hubungan BMI &amp; Usia terhadap Probabilitas Risiko</h2>
-              <p class="text-dy-muted small mb-0">Pemetaan klaster risiko usia 15–35 tahun berdasarkan kenaikan Indeks Massa Tubuh</p>
+              <p class="text-dy-muted small mb-0">Pemetaan klaster risiko usia 15–30 tahun berdasarkan kenaikan Indeks Massa Tubuh</p>
             </div>
             <div class="d-flex flex-wrap gap-3 small text-dy-muted">
               <span class="d-inline-flex align-items-center gap-1"><span style="width:10px;height:10px;border-radius:50%;background:#10B981;display:inline-block;"></span> &lt;30% Rendah</span>
@@ -246,11 +246,11 @@
               <text x="50" y="64" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 30</text>
               <text x="50" y="106" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 25</text>
               <text x="50" y="148" text-anchor="end" fill="#64748B" font-size="11" font-family="JetBrains Mono">BMI 20</text>
-              <text x="110" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">16 thn</text>
-              <text x="270" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">20 thn</text>
-              <text x="430" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">25 thn</text>
-              <text x="590" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">30 thn</text>
-              <text x="740" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">35 thn</text>
+              <text x="110" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">15 thn</text>
+              <text x="270" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">19 thn</text>
+              <text x="430" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">22 thn</text>
+              <text x="590" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">26 thn</text>
+              <text x="740" y="206" text-anchor="middle" fill="#64748B" font-size="11" font-family="JetBrains Mono">30 thn</text>
               <circle cx="120" cy="150" r="6" fill="#10B981" opacity="0.85"></circle>
               <circle cx="165" cy="142" r="7" fill="#10B981" opacity="0.85"></circle>
               <circle cx="220" cy="155" r="6" fill="#10B981" opacity="0.85"></circle>

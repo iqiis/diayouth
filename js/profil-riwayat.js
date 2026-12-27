@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isLoggedIn) {
         if (
           !confirm(
-            "Hapus seluruh riwayat tes di database MySQL untuk akun ini?",
+            "Hapus seluruh riwayat tes di database untuk akun ini?",
           )
         )
           return;

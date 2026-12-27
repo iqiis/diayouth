@@ -74,9 +74,36 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `).join('');
   }
+  
+  const btnPrint = document.getElementById("btn-print-result");
+  const isLoggedIn = window.DiaYouthAuth && window.DiaYouthAuth.isLoggedIn();
 
-  const btnPrint = document.getElementById('btn-print-result');
   if (btnPrint) {
-    btnPrint.addEventListener('click', () => window.print());
+    if (!isLoggedIn) {
+      btnPrint.classList.add("btn-pdf-locked");
+      btnPrint.title = "Masuk atau daftar akun untuk mengunduh PDF";
+      btnPrint.innerHTML = `
+        <span class="btn-pdf-text-blur">
+          <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">download</span>
+          <span>Unduh Ringkasan (.pdf)</span>
+        </span>
+        <span class="btn-pdf-lock-overlay">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">lock</span>
+        </span>
+      `;
+
+      btnPrint.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (
+          confirm(
+            "Fitur Unduh Ringkasan (.pdf) khusus untuk pengguna terdaftar. Masuk atau daftar sekarang?",
+          )
+        ) {
+          window.location.href = "login.html";
+        }
+      });
+    } else {
+      btnPrint.addEventListener("click", () => window.print());
+    }
   }
 });
